@@ -144,16 +144,20 @@ const whereAmI = function (lat, lng) {
     console.log(response);
   });
 };
-whereAmI(10000, 18.474);
+whereAmI(52.508, 13.381);
 
 // (271) Building a simple promise
 
 const loterryPromise = new Promise(function (resolve, reject) {
-  if (Math.random() >= 0.5) {
-    resolve('you have won the lottery 🎊🥳');
-  } else {
-    reject('you lost 😭💔');
-  }
+  console.log('Draw currently ongoing...');
+
+  setTimeout(function () {
+    if (Math.random() >= 0.5) {
+      resolve('you have won the lottery 🎊🥳');
+    } else {
+      reject(new Error('you lost 😭💔'));
+    }
+  }, 2000);
 });
 
 loterryPromise.then(res => console.log(res)).catch(err => console.error(err));
