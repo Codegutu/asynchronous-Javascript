@@ -141,12 +141,12 @@ const whereAmI = function (lat, lng) {
   fetch(
     `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`,
   ).then(function (response) {
-    console.log(response);
+    console.log(response.json());
   });
 };
 whereAmI(52.508, 13.381);
 
-// (271) Building a simple promise
+///////////////////////////// (271) Building a simple promise ////////////////////////////
 
 const loterryPromise = new Promise(function (resolve, reject) {
   console.log('Draw currently ongoing...');
@@ -161,3 +161,17 @@ const loterryPromise = new Promise(function (resolve, reject) {
 });
 
 loterryPromise.then(res => console.log(res)).catch(err => console.error(err));
+
+//promisifying the timeout function
+const wait = function (seconds) {
+  return new Promise(function (resolve) {
+    setTimeout(resolve, seconds * 1000);
+  });
+};
+
+wait(2)
+  .then(() => {
+    console.log('I waited for 2 seconds');
+    return wait(2);
+  })
+  .then(() => console.log('I have waited for 2 second'));
