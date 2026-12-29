@@ -169,9 +169,22 @@ const wait = function (seconds) {
   });
 };
 
-wait(2)
+wait(1)
   .then(() => {
-    console.log('I waited for 2 seconds');
-    return wait(2);
+    console.log('I waited for 1 seconds');
+    return wait(1);
   })
-  .then(() => console.log('I have waited for 2 second'));
+  .then(() => {
+    console.log('I have waited for 2 second');
+    return wait(1);
+  })
+  .then(() => {
+    console.log('I waited for 3 seconds');
+    return wait(1);
+  })
+  .then(() => {
+    console.log('I waited for 4 seconds');
+    return wait(1);
+  });
+
+//
